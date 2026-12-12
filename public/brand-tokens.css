@@ -1,0 +1,16 @@
+/* MISTÉRIO PRIVÊ — tokens oficiais iniciais */
+:root {
+  color-scheme: dark;
+  --mp-bg: #0A0A0A;
+  --mp-surface: #111715;
+  --mp-surface-elevated: #18211D;
+  --mp-emerald: #00D084;
+  --mp-emerald-light: #7CFFD0;
+  --mp-emerald-dark: #007B50;
+  --mp-silver: #AEB7B7;
+  --mp-white: #F4F1EA;
+  --mp-muted: #929B97;
+  --mp-border: rgba(0, 208, 132, .24);
+  --mp-font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --mp-font-body: "DM Sans", Arial, sans-serif;
+}
