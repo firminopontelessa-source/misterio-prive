@@ -7,7 +7,7 @@ begin;
 create schema if not exists private;
 revoke all on schema private from public;
 revoke all on schema private from anon, authenticated;
-grant usage on schema private to authenticated;
+grant usage on schema private to authenticated;\ngrant usage on schema public to authenticated;\ngrant usage on schema public to anon;
 
 create type public.mp_role as enum ('owner', 'admin', 'editor', 'moderator');
 create type public.mp_age_status as enum ('pending', 'verified', 'rejected');
@@ -268,6 +268,32 @@ begin
 end;
 $$;
 revoke all on function private.capture_audit_log() from public, anon, authenticated;
+
+-- Impede publicação sem registro administrativo de consentimento e direitos.
+create or replace function private.require_rights_before_publish()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  if new.status = 'published' and not exists (
+    select 1
+    from public.content_rights cr
+    where cr.content_id = new.id
+      and cr.consent_confirmed = true
+      and cr.rights_confirmed = true
+      and cr.reviewed_at is not null
+  ) then
+    raise exception 'Conteúdo não pode ser publicado sem consentimento e direitos de uso revisados.';
+  end if;
+  return new;
+end;
+$;
+revoke all on function private.require_rights_before_publish() from public, anon, authenticated;
+
+create trigger mp_require_rights_before_publish
+  before insert or update of status on public.content_items
+  for each row execute function private.require_rights_before_publish();
 
 create trigger mp_audit_content after insert or update or delete on public.content_items
   for each row execute function private.capture_audit_log();
