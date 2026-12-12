@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0A0A0A">
+<title>Administração — MISTÉRIO PRIVÊ</title>
+<link rel="icon" href="../icones/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="admin-shell">
+  <a class="brand" href="../public/"><span class="brand-mark">M</span><span class="brand-name">MISTÉRIO <b>PRIVÊ</b></span></a>
+  <section class="login-card">
+    <span class="eyebrow">ÁREA RESTRITA · ADMINISTRAÇÃO</span>
+    <h1>Bem-vindo<br><em>de volta.</em></h1>
+    <p>Entre no ambiente de gestão da plataforma.</p>
+    <form id="admin-login">
+      <label for="email">E-mail administrativo</label><input id="email" type="email" autocomplete="username" placeholder="seu@email.com" required>
+      <label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+      <button type="submit">Acessar painel <span>↗</span></button>
+    </form>
+    <div class="notice" id="notice" role="status">A autenticação será conectada ao serviço seguro antes da publicação. Este formulário é apenas a estrutura visual inicial.</div>
+  </section>
+  <footer>© <span id="year"></span> MISTÉRIO PRIVÊ · ACESSO MONITORADO</footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
