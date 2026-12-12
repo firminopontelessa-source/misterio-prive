@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title">
+<title id="title">Mistério Privê — versão vertical</title>
+<rect width="900" height="900" fill="#0A0A0A"/>
+<g transform="translate(195 45) scale(1.05)">
+<path d="M66 405 105 92 224 250 256 293 288 250 407 92 446 405 365 405 346 238 256 355 166 238 147 405Z" fill="#D8DEDC" stroke="#FFF" stroke-width="5" stroke-linejoin="round"/>
+<path d="M42 344C142 316 198 246 266 184 329 126 388 91 470 77 391 145 344 205 286 267 213 344 136 385 42 397Z" fill="#00D084" stroke="#50F0B0" stroke-width="3"/>
+</g>
+<text x="450" y="650" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="91" letter-spacing="2" fill="#F4F1EA">MISTÉRIO</text>
+<text x="450" y="755" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="88" letter-spacing="8" fill="#00D084">PRIVÊ</text>
+</svg>
