@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Ícone Mistério Privê</title><desc id="desc">Símbolo M prateado e verde sobre fundo preto arredondado.</desc>
+<rect width="512" height="512" rx="112" fill="#0A0A0A"/>
+<defs>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".32" stop-color="#AEB7B7"/><stop offset=".58" stop-color="#F5F7F6"/><stop offset="1" stop-color="#697474"/></linearGradient>
+  <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CFFD0"/><stop offset=".45" stop-color="#00D084"/><stop offset="1" stop-color="#007B50"/></linearGradient>
+</defs>
+<path d="M66 405 105 92 224 250 256 293 288 250 407 92 446 405 365 405 346 238 256 355 166 238 147 405Z" fill="url(#silver)" stroke="#E8F0EE" stroke-width="5" stroke-linejoin="round"/>
+<path d="M42 344C142 316 198 246 266 184 329 126 388 91 470 77 391 145 344 205 286 267 213 344 136 385 42 397Z" fill="url(#emerald)" stroke="#50F0B0" stroke-width="3"/>
+</svg>
