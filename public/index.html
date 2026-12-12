@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0A0A0A">
   <meta name="description" content="MISTÉRIO PRIVÊ — O desejo tem um lado secreto. Uma experiência exclusiva para adultos.">
   <title>MISTÉRIO PRIVÊ — O desejo tem um lado secreto</title>
-  <link rel="icon" href="../icones/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -51,12 +51,49 @@
       </div>
     </section>
     <section class="vip-band" id="vip"><div class="vip-inner"><div><div class="section-kicker">03 — PRIVÊ VIP</div><h2>Entre para o<br><em>círculo reservado.</em></h2><p>Uma experiência ainda mais exclusiva, com acesso aos conteúdos destinados aos membros VIP.</p></div><a class="button button-outline" href="#cadastro">Quero conhecer <span>↗</span></a></div></section>
-    <section class="signup section-wrap" id="cadastro"><div class="section-kicker">SEU ACESSO COMEÇA AQUI</div><h2>O seu lado secreto<br><em>espera por você.</em></h2><p>A criação de contas estará disponível quando o sistema de acesso seguro estiver conectado.</p><a class="button" href="#entrar">Em breve <span>✦</span></a></section>
+    <section class="signup section-wrap account-section" id="acesso">
+      <div class="section-kicker">SEU ACESSO COMEÇA AQUI</div>
+      <h2>O seu lado secreto<br><em>espera por você.</em></h2>
+      <p>Crie sua conta ou entre para acompanhar o estado do seu acesso.</p>
+      <div class="auth-grid" id="auth-forms">
+        <form class="auth-card" id="signup-form">
+          <span class="auth-label">NOVO MEMBRO</span><h3>Crie sua conta.</h3>
+          <label for="signup-name">Como podemos chamar você?</label>
+          <input id="signup-name" type="text" autocomplete="name" maxlength="80" required placeholder="Seu nome">
+          <label for="signup-email">E-mail</label>
+          <input id="signup-email" type="email" autocomplete="email" required placeholder="voce@email.com">
+          <label for="signup-password">Senha (mínimo 10 caracteres)</label>
+          <input id="signup-password" type="password" autocomplete="new-password" minlength="10" required placeholder="Crie uma senha forte">
+          <label class="age-attestation"><input id="age-attestation" type="checkbox" required><span>Declaro que tenho 18 anos ou mais. Entendo que esta autodeclaração não substitui a verificação de maioridade.</span></label>
+          <button class="button auth-submit" type="submit">Criar minha conta <span>↗</span></button>
+        </form>
+        <form class="auth-card" id="login-form">
+          <span class="auth-label">JÁ É MEMBRO?</span><h3 id="entrar">Entre novamente.</h3>
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" autocomplete="username" required placeholder="voce@email.com">
+          <label for="login-password">Senha</label>
+          <input id="login-password" type="password" autocomplete="current-password" required placeholder="Sua senha">
+          <a class="forgot-link" id="forgot-password" href="#">Esqueci minha senha</a>
+          <button class="button auth-submit" type="submit">Entrar na minha conta <span>↗</span></button>
+        </form>
+      </div>
+      <form class="auth-card reset-card" id="reset-form" hidden>
+        <span class="auth-label">RECUPERAÇÃO DE ACESSO</span><h3 id="redefinir-senha">Defina uma nova senha.</h3>
+        <label for="new-password">Nova senha (mínimo 10 caracteres)</label>
+        <input id="new-password" type="password" autocomplete="new-password" minlength="10" required>
+        <button class="button auth-submit" type="submit">Salvar nova senha</button>
+      </form>
+      <div class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></div>
+      <div class="member-status" id="member-status" hidden>
+        <span class="auth-label">ESTADO DA CONTA</span><p id="member-status-text"></p>
+        <button class="button button-outline" id="member-logout" type="button">Sair da conta</button>
+      </div>
+    </section>
   </main>
   <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">M</span><span class="brand-name">MISTÉRIO <b>PRIVÊ</b></span></a><span>O desejo tem um lado secreto.</span><span>© <span id="year"></span> MISTÉRIO PRIVÊ</span></footer>
   <div class="age-overlay" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title">
-    <div class="age-panel"><div class="age-symbol">M</div><span class="eyebrow"><i></i> ACESSO RESTRITO</span><h2 id="age-title">Um universo<br><em>para adultos.</em></h2><p>Este espaço é destinado exclusivamente a maiores de 18 anos. Ao continuar, você declara ter 18 anos ou mais.</p><button class="button age-confirm" id="age-confirm">Tenho 18 anos ou mais <span>↗</span></button><button class="age-exit" id="age-exit">Sou menor de 18 anos</button><small>Esta confirmação inicial é apenas uma declaração de idade. A verificação de maioridade efetiva será integrada antes do lançamento.</small></div>
+    <div class="age-panel"><div class="age-symbol">M</div><span class="eyebrow"><i></i> ACESSO RESTRITO</span><h2 id="age-title">Um universo<br><em>para adultos.</em></h2><p>Este espaço é exclusivo para maiores de 18 anos. Ao continuar, você faz uma autodeclaração de idade. A verificação efetiva será necessária antes do acesso ao catálogo.</p><button class="button age-confirm" id="age-confirm">Tenho 18 anos ou mais <span>↗</span></button><button class="age-exit" id="age-exit">Sou menor de 18 anos</button><small>Esta confirmação inicial é apenas uma declaração de idade. A verificação de maioridade efetiva será integrada antes do lançamento.</small></div>
   </div>
-  <script src="./app.js"></script>
+  <script src="./supabase-config.js"></script>\n  <script type="module" src="./auth.js"></script>\n  <script src="./app.js"></script>
 </body>
 </html>
